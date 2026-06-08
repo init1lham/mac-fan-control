@@ -149,7 +149,7 @@ final class FanController {
 class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
         let alert = NSAlert()
-        alert.messageText = "Quit Fan Control?"
+        alert.messageText = "Quit FAN.CTRL?"
         alert.informativeText = "Your fan speed will revert back to system settings."
         alert.addButton(withTitle: "Quit")
         alert.addButton(withTitle: "Cancel")
@@ -932,7 +932,7 @@ struct MenuBarPopover: View {
             HStack {
                 Image(systemName: "fan")
                     .foregroundStyle(Color.secondary)
-                Text("FAN CONTROL")
+                Text("FAN.CTRL")
                     .font(.system(size: 11, weight: .bold, design: .monospaced))
                     .foregroundStyle(Color.primary)
                 Spacer()
@@ -1035,8 +1035,8 @@ struct MenuBarPopover: View {
                 menuRow(icon: "arrow.counterclockwise", label: "Revert to System") {
                     ctrl.revertAll()
                 }
-                menuRow(icon: "macwindow", label: "Open Fan Control") {
-                    NSApp.windows.first(where: { $0.title == "Fan Control" || !$0.isFloatingPanel })?.makeKeyAndOrderFront(nil)
+                menuRow(icon: "macwindow", label: "Open FAN.CTRL") {
+                    NSApp.windows.first(where: { $0.title == "FAN.CTRL" || !$0.isFloatingPanel })?.makeKeyAndOrderFront(nil)
                     NSApp.activate(ignoringOtherApps: true)
                 }
                 menuRow(icon: "power", label: "Quit") {
@@ -1287,7 +1287,7 @@ struct FanControlApp: App {
     @State private var cloak = AcousticCloakingEngine()
 
     var body: some Scene {
-        WindowGroup("Fan Control") {
+        WindowGroup("FAN.CTRL") {
             ContentView()
                 .environment(ctrl)
                 .environment(cloak)  // AcousticCloakingPanel reads this

@@ -1,13 +1,13 @@
-# 🌀 FanControl for Mac
+# 🌀 FAN.CTRL for Mac
 
 **A free, native, open-source macOS fan speed controller with an industrial control-panel UI.**  
 Works on Apple Silicon (M1 / M2 / M3) **and** Intel Macs.
 
 <!-- Replace this line with an actual screenshot once captured -->
-<!-- ![FanControl UI screenshot](docs/screenshot.png) -->
+<!-- ![FAN.CTRL UI screenshot](docs/screenshot.png) -->
 
 <p align="center">
-  <img src="docs/screenshot.png" alt="FanControl UI — industrial control panel aesthetic with LED displays, knobs, and acoustic cloaking panel" width="580">
+  <img src="docs/screenshot.png" alt="FAN.CTRL — industrial control panel aesthetic with LED displays, knobs, and acoustic cloaking panel" width="580">
 </p>
 
 ---
@@ -30,8 +30,8 @@ Works on Apple Silicon (M1 / M2 / M3) **and** Intel Macs.
 
 > **macOS 12 Ventura or later required.**
 
-1. Go to the [**Releases**](https://github.com/init1lham/mac-fan-control/releases/latest) page and download `FanControl.app.zip`
-2. Unzip and drag **FanControl.app** to your `/Applications` folder
+1. Go to the [**Releases**](https://github.com/init1lham/mac-fan-control/releases/latest) page and download `FAN.CTRL.app.zip`
+2. Unzip and drag **FAN.CTRL.app** to your `/Applications` folder
 3. Launch the app
 4. On first launch, a **SETUP** indicator appears — click it and then click **AUTHORIZE**
 5. Enter your macOS password in the system dialog that appears (one-time only)
@@ -39,7 +39,7 @@ Works on Apple Silicon (M1 / M2 / M3) **and** Intel Macs.
 
 ### Why the admin password?
 
-FanControl uses a small helper binary (`smc_reader`) to write to Apple's System Management Controller (SMC). The helper needs to run as root, so we set it as `setuid root` — exactly the same approach used by [smcFanControl](https://github.com/hholtmann/smcFanControl) and other fan tools. No background daemons or login items are installed.
+FAN.CTRL uses a small helper binary (`smc_reader`) to write to Apple's System Management Controller (SMC). The helper needs to run as root, so we set it as `setuid root` — exactly the same approach used by [smcFanControl](https://github.com/hholtmann/smcFanControl) and other fan tools. No background daemons or login items are installed.
 
 ---
 
@@ -56,7 +56,7 @@ cd mac-fan-control
 bash build.sh
 
 # Open the app
-open FanControl.app
+open FAN.CTRL.app
 ```
 
 That's it. The `build.sh` script:
@@ -132,10 +132,10 @@ mac-fan-control/
 │           ├── MenuBarLabel/Popover   Menu bar gauge + quick-action popover
 │           └── …                 Knob, LEDDisplay, DotMatrix, SpectrumView …
 │
-└── FanControl.app/       App bundle (binaries excluded from git — built by build.sh)
+└── FAN.CTRL.app/       App bundle (binaries excluded from git — built by build.sh)
     └── Contents/
         ├── Info.plist
-        ├── MacOS/        FanControl  +  smc_reader  (built locally)
+        ├── MacOS/        FAN.CTRL  +  smc_reader  (built locally)
         └── Resources/    AppIcon.icns
 ```
 
@@ -172,19 +172,19 @@ cd mac-fan-control
 # Build the C helper first (needed at runtime)
 clang -arch arm64 -arch x86_64 \
   -framework IOKit -framework CoreFoundation \
-  -O2 -o FanControl.app/Contents/MacOS/smc_reader smc_reader.c
+  -O2 -o FAN.CTRL.app/Contents/MacOS/smc_reader smc_reader.c
 
 # Set setuid (required for fan writes)
-sudo chown root:wheel FanControl.app/Contents/MacOS/smc_reader
-sudo chmod u+s        FanControl.app/Contents/MacOS/smc_reader
+sudo chown root:wheel FAN.CTRL.app/Contents/MacOS/smc_reader
+sudo chmod u+s        FAN.CTRL.app/Contents/MacOS/smc_reader
 
 # Edit the Swift source
 open FanControlUI/Sources/FanControlApp/FanControlApp.swift
 
 # Quick build + run
 cd FanControlUI && swift build && \
-  cp .build/debug/FanControlApp ../FanControl.app/Contents/MacOS/FanControl && \
-  open ../FanControl.app
+  cp .build/debug/FanControlApp ../FAN.CTRL.app/Contents/MacOS/FanControl && \
+  open ../FAN.CTRL.app
 ```
 
 ---
