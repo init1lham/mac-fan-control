@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleExecutable</key>        <string>FanControl</string>
+  <key>CFBundleIdentifier</key>        <string>com.local.fancontrol</string>
+  <key>CFBundleName</key>              <string>Fan Control</string>
+  <key>CFBundleDisplayName</key>       <string>Fan Control</string>
+  <key>CFBundleVersion</key>           <string>3.0</string>
+  <key>CFBundleShortVersionString</key><string>3.0</string>
+  <key>CFBundlePackageType</key>       <string>APPL</string>
+  <key>CFBundleIconFile</key>          <string>AppIcon</string>
+  <key>LSMinimumSystemVersion</key>    <string>12.0</string>
+  <key>NSHighResolutionCapable</key>   <true/>
+  <key>LSUIElement</key>               <false/>
+  <key>NSAppleEventsUsageDescription</key>
+    <string>Fan Control uses AppleScript to show the system authentication dialog.</string>
+</dict>
+</plist>

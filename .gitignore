@@ -1,0 +1,31 @@
+# Swift build artifacts
+FanControlUI/.build/
+FanControlUI/.swiftpm/
+FanControlUI/*.xcodeproj
+FanControlUI/Package.resolved
+
+# Compiled binaries (built locally — do not commit)
+FanControl.app/Contents/MacOS/FanControl
+FanControl.app/Contents/MacOS/smc_reader
+
+# Old / legacy root-level binaries
+smc_reader
+smc_reader_new
+
+# Python cache (legacy version)
+__pycache__/
+*.pyc
+*.pyo
+
+# macOS metadata
+.DS_Store
+**/.DS_Store
+._*
+
+# Code signature (re-generated on each build)
+FanControl.app/Contents/_CodeSignature/
+
+# Xcode
+*.xcworkspace/xcuserdata/
+xcuserdata/
+DerivedData/
